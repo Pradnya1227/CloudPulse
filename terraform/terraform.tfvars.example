@@ -1,0 +1,29 @@
+# Non-secret Terraform variables example.
+# Copy to terraform.tfvars for local planning. Never commit terraform.tfvars or *.tfstate.
+# Pass secret values exclusively via environment variables:
+#   $env:NEON_API_KEY="..."
+#   $env:RENDER_API_KEY="..."
+#   $env:VERCEL_API_TOKEN="..."
+#   $env:TF_VAR_render_owner_id="tea-..."
+#   $env:TF_VAR_jwt_secret_key="..."
+#   $env:TF_VAR_admin_password_hash='$2b$12$...'
+
+project_name     = "cloudpulse"
+environment      = "production"
+github_repo_url  = "https://github.com/your-username/CloudPulse"
+github_repo_slug = "your-username/CloudPulse"
+git_branch       = "main"
+
+neon_region_id  = "aws-us-east-1"
+neon_pg_version = 16
+
+render_region = "oregon"
+render_plan   = "free"
+
+admin_username                    = "admin"
+public_read_only_dashboard        = false
+default_heartbeat_timeout_seconds = 45
+metrics_retention_days            = 30
+
+# Optional: override if using a custom Vercel domain
+cors_origins = []
